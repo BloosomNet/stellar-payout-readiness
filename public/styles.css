@@ -86,3 +86,11 @@ footer { color: var(--muted); margin-top: 28px; }
 }
 .card, .checker, form, #result, .table-wrap { min-width: 0; max-width: 100%; }
 .table-wrap { overflow-x: auto; }
+html, body { max-width: 100%; overflow-x: hidden; }
+main, header, section, article, .metrics, .metric, .result-head { min-width: 0; max-width: 100%; }
+input, select, button { min-width: 0; max-width: 100%; }
+@media (max-width: 640px) {
+  .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .result-head { flex-wrap: wrap; }
+  .score { min-width: 82px; }
+}
