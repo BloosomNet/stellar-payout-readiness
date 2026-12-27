@@ -4,7 +4,8 @@ import {
   analyzeAccount,
   calculateMinimumBalance,
   checkStellarAddress,
-  isValidStellarAddress
+  isValidStellarAddress,
+  summarizePayments
 } from "../src/stellar.js";
 
 const CIRCLE_ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
@@ -74,4 +75,50 @@ test("returns a beginner-friendly result for an inactive account", async () => {
   assert.equal(result.ok, true);
   assert.equal(result.accountActive, false);
   assert.equal(result.ready, false);
+});
+
+test("rejects invalid addresses and unknown networks without calling Horizon", async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls += 1; throw new Error("should not run"); };
+  assert.equal((await checkStellarAddress("bad", "mainnet", fetchImpl)).ok, false);
+  assert.equal((await checkStellarAddress(CIRCLE_ISSUER, "devnet", fetchImpl)).ok, false);
+  assert.equal(calls, 0);
+});
+
+test("marks an unauthorized Circle USDC trustline as not ready", () => {
+  const result = analyzeAccount({
+    account_id: CIRCLE_ISSUER,
+    subentry_count: 1,
+    balances: [
+      { asset_type: "native", balance: "2.0000000" },
+      {
+        asset_type: "credit_alphanum4",
+        asset_code: "USDC",
+        asset_issuer: CIRCLE_ISSUER,
+        balance: "0.0000000",
+        is_authorized: false
+      }
+    ]
+  });
+  assert.equal(result.ready, false);
+  assert.equal(result.usdcTrustline, true);
+  assert.equal(result.usdcAuthorized, false);
+});
+
+test("summarizes Horizon payment records", () => {
+  const [payment] = summarizePayments([{
+    id: "123",
+    type: "payment",
+    created_at: "2026-12-27T00:00:00Z",
+    from: CIRCLE_ISSUER,
+    to: CIRCLE_ISSUER,
+    amount: "1.5000000",
+    asset_type: "credit_alphanum4",
+    asset_code: "USDC",
+    asset_issuer: CIRCLE_ISSUER,
+    transaction_hash: "abc"
+  }]);
+  assert.equal(payment.asset, "USDC");
+  assert.equal(payment.amount, "1.5000000");
+  assert.equal(payment.transactionHash, "abc");
 });
