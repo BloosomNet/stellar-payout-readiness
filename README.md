@@ -44,7 +44,8 @@ Open `http://localhost:3000`.
 
 The production demo runs as a Cloudflare Worker:
 
-```bash	npm run build:worker
+```bash
+npm run build:worker
 ```
 
 The generated Worker is written to `dist/worker.js`. The checked-in `wrangler.toml` documents the Worker name and custom domain.
