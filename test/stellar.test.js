@@ -1,0 +1,75 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {
+  analyzeAccount,
+  calculateMinimumBalance,
+  checkStellarAddress,
+  isValidStellarAddress
+} from "../src/stellar.js";
+
+const CIRCLE_ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
+
+test("validates a real Stellar public key checksum", () => {
+  assert.equal(isValidStellarAddress(CIRCLE_ISSUER), true);
+  assert.equal(isValidStellarAddress(`${CIRCLE_ISSUER.slice(0, -1)}A`), false);
+  assert.equal(isValidStellarAddress("bukan-alamat"), false);
+});
+
+test("calculates the minimum XLM balance from subentries and sponsorship", () => {
+  assert.equal(
+    calculateMinimumBalance({ subentry_count: 3, num_sponsoring: 1, num_sponsored: 2 }),
+    2
+  );
+});
+
+test("marks an account ready when reserve and Circle USDC trustline are present", () => {
+  const result = analyzeAccount({
+    account_id: CIRCLE_ISSUER,
+    subentry_count: 1,
+    num_sponsoring: 0,
+    num_sponsored: 0,
+    balances: [
+      { asset_type: "native", balance: "2.5000000", selling_liabilities: "0" },
+      {
+        asset_type: "credit_alphanum4",
+        asset_code: "USDC",
+        asset_issuer: CIRCLE_ISSUER,
+        balance: "3.0000000",
+        is_authorized: true
+      }
+    ]
+  });
+
+  assert.equal(result.ready, true);
+  assert.equal(result.usdcBalance, 3);
+  assert.equal(result.spendableXlm, 1);
+});
+
+test("warns about USDC issued by someone other than Circle", () => {
+  const result = analyzeAccount({
+    account_id: CIRCLE_ISSUER,
+    subentry_count: 1,
+    balances: [
+      { asset_type: "native", balance: "2.0000000" },
+      {
+        asset_type: "credit_alphanum4",
+        asset_code: "USDC",
+        asset_issuer: "GAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWHF",
+        balance: "100.0000000",
+        is_authorized: true
+      }
+    ]
+  });
+
+  assert.equal(result.ready, false);
+  assert.equal(result.otherUsdcCount, 1);
+  assert.equal(result.checks.some((check) => check.id === "other-usdc"), true);
+});
+
+test("returns a beginner-friendly result for an inactive account", async () => {
+  const fetchImpl = async () => ({ status: 404, ok: false });
+  const result = await checkStellarAddress(CIRCLE_ISSUER, "mainnet", fetchImpl);
+  assert.equal(result.ok, true);
+  assert.equal(result.accountActive, false);
+  assert.equal(result.ready, false);
+});
