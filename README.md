@@ -5,6 +5,8 @@
 
 A read-only, open-source tool that checks whether a Stellar account can receive Circle USDC and explains the next steps in plain English.
 
+**Live demo:** https://stellar.bloosomnet.my.id
+
 ![Stellar Payout Readiness screenshot](docs/screenshot.png)
 
 ## Why this exists
@@ -37,6 +39,15 @@ npm start
 ```
 
 Open `http://localhost:3000`.
+
+## Deploy the demo
+
+The production demo runs as a Cloudflare Worker:
+
+```bash	npm run build:worker
+```
+
+The generated Worker is written to `dist/worker.js`. The checked-in `wrangler.toml` documents the Worker name and custom domain.
 
 ## API
 
