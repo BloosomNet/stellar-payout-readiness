@@ -12,9 +12,22 @@ document.querySelector("#theme-toggle").addEventListener("click", () => {
   localStorage.setItem("stellar-readiness-theme", next);
 });
 
+function setNetwork(network) {
+  networkInput.value = network;
+  document.querySelectorAll(".network-option").forEach((option) => {
+    const active = option.dataset.network === network;
+    option.classList.toggle("active", active);
+    option.setAttribute("aria-pressed", String(active));
+  });
+}
+
+document.querySelectorAll(".network-option").forEach((option) => {
+  option.addEventListener("click", () => setNetwork(option.dataset.network));
+});
+
 document.querySelector("#sample-button").addEventListener("click", () => {
   addressInput.value = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN";
-  networkInput.value = "mainnet";
+  setNetwork("mainnet");
   form.requestSubmit();
 });
 

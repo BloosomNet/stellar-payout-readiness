@@ -6,7 +6,7 @@
   <title>Stellar Payout Readiness</title>
   <meta name="description" content="Check whether a Stellar account can receive Circle USDC and learn how to cash out safely.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=5">
+  <link rel="stylesheet" href="/styles.css?v=6">
 </head>
 <body>
   <main>
@@ -37,11 +37,12 @@
         <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="G..." required>
         <div class="form-row">
           <div>
-            <label for="network">Network</label>
-            <select id="network" name="network">
-              <option value="mainnet">Mainnet</option>
-              <option value="testnet">Testnet</option>
-            </select>
+            <span class="field-label" id="network-label">Network</span>
+            <input id="network" name="network" type="hidden" value="mainnet">
+            <div class="network-toggle" role="group" aria-labelledby="network-label">
+              <button type="button" class="network-option active" data-network="mainnet" aria-pressed="true">Mainnet</button>
+              <button type="button" class="network-option" data-network="testnet" aria-pressed="false">Testnet</button>
+            </div>
           </div>
           <button type="submit">Check readiness</button>
         </div>
@@ -84,6 +85,6 @@
       <p>Built for Stellar beginners and open-source contributors. Results use public Horizon data and are not financial advice.</p>
     </footer>
   </main>
-  <script src="/app.js?v=5" defer></script>
+  <script src="/app.js?v=6" defer></script>
 </body>
 </html>
