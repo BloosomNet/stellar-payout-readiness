@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stellar Payout Readiness ID</title>
+  <meta name="description" content="Periksa kesiapan alamat Stellar menerima USDC dan pelajari pencairan dengan aman.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Stellar untuk pemula Indonesia</p>
+      <h1>Siap menerima payout USDC?</h1>
+      <p>Masukkan alamat publik Stellar. Kami periksa akun, cadangan XLM, dan trustline USDC Circle tanpa meminta seed phrase.</p>
+    </header>
+
+    <section class="card" aria-labelledby="checker-title">
+      <h2 id="checker-title">Periksa alamat</h2>
+      <form id="check-form">
+        <label for="address">Alamat publik Stellar</label>
+        <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="G..." required>
+        <label for="network">Jaringan</label>
+        <select id="network" name="network">
+          <option value="mainnet">Mainnet</option>
+          <option value="testnet">Testnet</option>
+        </select>
+        <button type="submit">Periksa kesiapan</button>
+      </form>
+      <p class="warning">Jangan masukkan seed phrase, private key, atau kata sandi. Alat ini hanya butuh alamat publik yang diawali huruf G.</p>
+      <div id="result" aria-live="polite"></div>
+    </section>
+
+    <section class="grid" aria-label="Panduan singkat">
+      <article class="card">
+        <h2>Sebelum menerima USDC</h2>
+        <ol>
+          <li>Aktifkan akun Stellar dengan XLM awal.</li>
+          <li>Sisakan XLM untuk cadangan minimum.</li>
+          <li>Nyalakan trustline USDC terbitan Circle.</li>
+          <li>Pastikan pengirim memakai jaringan Stellar.</li>
+        </ol>
+      </article>
+      <article class="card">
+        <h2>Sebelum mencairkan</h2>
+        <ol>
+          <li>Cocokkan aset, penerbit, dan jaringan.</li>
+          <li>Periksa minimum deposit tujuan.</li>
+          <li>Isi memo atau tag bila tujuan memintanya.</li>
+          <li>Kirim nominal uji kecil lebih dulu.</li>
+        </ol>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>
