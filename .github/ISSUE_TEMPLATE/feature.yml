@@ -1,0 +1,33 @@
+name: Usulan fitur
+description: Usulkan fitur yang membantu pemula Stellar Indonesia
+title: "[Fitur] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Masalah pengguna
+      description: Masalah nyata apa yang ingin diselesaikan?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Usulan penyelesaian
+      description: Jelaskan hasil yang diharapkan.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kriteria selesai
+      description: Tulis daftar pemeriksaan yang membuktikan fitur selesai.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Keamanan
+      options:
+        - label: Usulan ini tidak meminta seed phrase, private key, token, atau kata sandi pengguna.
+          required: true
