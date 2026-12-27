@@ -1,6 +1,6 @@
 # Stellar Payout Readiness
 
-[![CI](https://github.com/BloosomNet/stellar-payout-readiness-id/actions/workflows/ci.yml/badge.svg)](https://github.com/BloosomNet/stellar-payout-readiness-id/actions/workflows/ci.yml)
+[![CI](https://github.com/BloosomNet/stellar-payout-readiness/actions/workflows/ci.yml/badge.svg)](https://github.com/BloosomNet/stellar-payout-readiness/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A read-only, open-source tool that checks whether a Stellar account can receive Circle USDC and explains the next steps in plain English.
