@@ -1,18 +1,18 @@
-## Ringkasan
+## Summary
 
-Jelaskan masalah dan perubahan yang dibuat.
+Explain the problem and the change.
 
-## Issue terkait
+## Related issue
 
-Tulis nomor issue yang diselesaikan.
+Write the issue number this resolves.
 
-## Verifikasi
+## Verification
 
 - [ ] `npm test`
 - [ ] `npm run check`
-- [ ] Tampilan diperiksa di HP dan desktop bila antarmuka berubah
-- [ ] Tidak ada seed phrase, private key, token, kata sandi, atau data pribadi
+- [ ] Interface checked on mobile and desktop when it changes
+- [ ] No seed phrase, private key, token, password, or personal data
 
-## Catatan keamanan
+## Security notes
 
-Jelaskan risiko jaringan, penerbit aset, memo, minimum deposit, atau tanda tangan transaksi bila relevan.
+Explain network, asset issuer, memo, minimum deposit, or transaction-signing risks when relevant.

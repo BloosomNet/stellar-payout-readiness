@@ -1,17 +1,17 @@
 # Contributing
 
-Terima kasih sudah membantu membuat Stellar lebih mudah dipahami pemula Indonesia.
+Thank you for helping make Stellar payouts easier and safer for beginners.
 
-## Sebelum mulai
+## Before you start
 
-1. Pilih issue yang belum dikerjakan orang lain.
-2. Tulis komentar bahwa kamu ingin mengambil issue tersebut.
-3. Tunggu maintainer menugaskan issue sebelum mulai, terutama saat Drips Wave berjalan.
-4. Satu pull request sebaiknya menyelesaikan satu issue.
+1. Choose an open issue that is not already assigned.
+2. Comment that you would like to work on it.
+3. Wait for maintainer assignment, especially during a Drips Wave.
+4. Keep one pull request focused on one issue.
 
-## Menjalankan proyek
+## Local development
 
-Butuh Node.js 20 atau lebih baru.
+Requirements: Node.js 20 or newer.
 
 ```bash
 npm test
@@ -19,27 +19,28 @@ npm run check
 npm start
 ```
 
-Buka `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-## Aturan keamanan
+## Safety rules
 
-- Jangan memasukkan seed phrase, private key, token, kata sandi, atau data pribadi ke kode, issue, pull request, tangkapan layar, dan contoh pengujian.
-- Gunakan alamat publik dan data contoh yang aman.
-- Jangan menambahkan fitur yang meminta pengguna menandatangani transaksi tanpa pembahasan keamanan terlebih dahulu.
-- Jelaskan risiko jaringan, penerbit aset, memo, dan minimum deposit pada fitur pencairan.
+- Never add seed phrases, private keys, tokens, passwords, or personal data to code, issues, pull requests, screenshots, or test fixtures.
+- Use public addresses and safe sample data only.
+- Do not add wallet signing or transaction submission without a prior security discussion.
+- Explain network, issuer, memo, and minimum-deposit risks in cash-out features.
 
-## Kualitas pull request
+## Pull request quality
 
-- Jelaskan masalah dan perubahan yang dibuat.
-- Tambahkan atau perbarui tes untuk logika baru.
-- Jalankan `npm test` dan `npm run check`.
-- Gunakan bahasa Indonesia sederhana untuk teks pengguna.
-- Jangan mengubah file yang tidak berhubungan dengan issue.
+- Explain the user problem and the change.
+- Add or update tests for new logic.
+- Run `npm test` and `npm run check`.
+- Use plain English in user-facing text.
+- Avoid unrelated file changes.
+- Include screenshots for interface changes.
 
-## Tingkat kesulitan issue
+## Issue complexity
 
-Maintainer menentukan tingkat kesulitan akhir. Panduan awal:
+The maintainer makes the final complexity decision. As a guide:
 
-- **Trivial, 100 poin:** perubahan kecil yang jelas dan mudah diverifikasi.
-- **Medium, 150 poin:** fitur atau perbaikan menengah dengan tes.
-- **High, 200 poin:** fitur besar, integrasi, atau perubahan arsitektur yang terukur.
+- **Trivial, 100 points:** a small, clearly scoped change that is easy to verify.
+- **Medium, 150 points:** a focused feature or fix with tests.
+- **High, 200 points:** a larger feature, integration, or measurable architecture change.

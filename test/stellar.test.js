@@ -12,7 +12,7 @@ const CIRCLE_ISSUER = "GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"
 test("validates a real Stellar public key checksum", () => {
   assert.equal(isValidStellarAddress(CIRCLE_ISSUER), true);
   assert.equal(isValidStellarAddress(`${CIRCLE_ISSUER.slice(0, -1)}A`), false);
-  assert.equal(isValidStellarAddress("bukan-alamat"), false);
+  assert.equal(isValidStellarAddress("not-an-address"), false);
 });
 
 test("calculates the minimum XLM balance from subentries and sponsorship", () => {

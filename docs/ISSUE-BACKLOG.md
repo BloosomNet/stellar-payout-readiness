@@ -1,60 +1,60 @@
-# Backlog issue awal
+# Initial contributor backlog
 
-Daftar ini adalah cadangan pekerjaan nyata untuk kontributor. Maintainer memilih issue yang dimasukkan ke setiap Wave dan menentukan tingkat kesulitan akhir berdasarkan cakupan final.
+This backlog contains real product work for contributors. The maintainer selects issues for each Wave and sets final complexity from the agreed scope.
 
-## Pemeriksaan wallet
+## Wallet checks
 
-1. Tambahkan penjelasan alamat muxed dan federation address.
-2. Tampilkan subentry yang menaikkan saldo minimum.
-3. Tampilkan status otorisasi trustline dengan bahasa sederhana.
-4. Tambahkan pemeriksaan claimable balance yang belum diambil.
-5. Tambahkan riwayat pembayaran dengan pagination.
-6. Tambahkan filter pembayaran masuk dan keluar.
-7. Tambahkan dukungan Horizon testnet pada antarmuka.
-8. Tambahkan pemeriksaan aset Stellar selain USDC.
-9. Tambahkan pemeriksaan banyak alamat sekaligus.
-10. Tambahkan salin hasil pemeriksaan sebagai teks ringkas.
+1. Explain muxed and federation addresses.
+2. Show which subentries raise the minimum XLM balance.
+3. Explain trustline authorization in plain language.
+4. Highlight unclaimed claimable balances.
+5. Add pagination to payment history.
+6. Filter incoming and outgoing payments.
+7. Improve testnet guidance in the interface.
+8. Check Stellar assets other than USDC.
+9. Check multiple addresses in one request.
+10. Copy a richer readiness summary.
 
-## Panduan pemula Indonesia
+## Beginner guidance
 
-11. Buat panduan membuat wallet Stellar tanpa meminta data rahasia.
-12. Buat panduan menyalakan trustline USDC Circle.
-13. Jelaskan memo dan tag exchange dengan contoh aman.
-14. Buat panduan menghindari salah jaringan USDC.
-15. Jelaskan setiap status hasil pemeriksaan wallet.
-16. Buat glosarium istilah Stellar bahasa Indonesia.
-17. Buat tanya jawab masalah payout Drips Wave.
-18. Buat panduan keamanan seed phrase dan private key.
+11. Write a wallet setup guide that never requests secrets.
+12. Write a Circle USDC trustline guide.
+13. Explain exchange memos and tags with safe examples.
+14. Write a wrong-network USDC prevention guide.
+15. Explain every readiness status.
+16. Add a Stellar glossary.
+17. Add a Drips Wave payout FAQ.
+18. Add seed phrase and private-key safety guidance.
 
-## Alur pencairan
+## Cash-out flow
 
-19. Buat kalkulator perkiraan biaya pencairan.
-20. Buat panduan menukar USDC Stellar menjadi XLM.
-21. Buat panduan mengirim XLM ke exchange Indonesia.
-22. Tambahkan peringatan minimum deposit dan memo.
-23. Bandingkan jalur pencairan berdasarkan biaya dan risiko.
-24. Buat daftar periksa interaktif sebelum mengirim dana.
+19. Build a cash-out fee estimator.
+20. Document swapping Stellar USDC to XLM.
+21. Document sending XLM to Indonesian exchanges.
+22. Warn about minimum deposits and memos.
+23. Compare cash-out routes by cost and risk.
+24. Add an interactive pre-send checklist.
 
-## Tampilan dan akses
+## Interface and access
 
-25. Tambahkan mode gelap.
-26. Perbaiki tampilan dan navigasi khusus HP.
-27. Tambahkan pilihan bahasa Indonesia dan Inggris.
-28. Tambahkan ekspor hasil pemeriksaan ke JSON.
-29. Tambahkan ekspor riwayat pembayaran ke CSV.
-30. Tingkatkan aksesibilitas keyboard dan pembaca layar.
+25. Improve dark-mode contrast.
+26. Improve mobile navigation and tables.
+27. Add Indonesian and English language selection.
+28. Add JSON export options.
+29. Add payment CSV export options.
+30. Improve keyboard and screen-reader accessibility.
 
-## Pengembangan lanjutan
+## Longer-term work
 
-31. Tambahkan notifikasi pembayaran masuk.
-32. Tambahkan grafik aktivitas wallet.
-33. Periksa domain dan `stellar.toml` penerbit aset.
-34. Sediakan API publik pemeriksaan wallet.
-35. Kemas logika pemeriksaan sebagai paket JavaScript.
+31. Add incoming-payment notifications.
+32. Add account activity charts.
+33. Verify issuer domains and `stellar.toml` files.
+34. Publish a public readiness API.
+35. Package the checker as a JavaScript library.
 
-## Aturan pemilihan issue
+## Selection rules
 
-- Issue harus menghasilkan manfaat nyata bagi pengguna atau maintainer.
-- Issue tidak dipecah menjadi pekerjaan sepele hanya untuk memperbanyak poin.
-- Setiap issue perlu kriteria selesai dan cara verifikasi yang jelas.
-- Pekerjaan yang menyentuh transaksi atau tanda tangan wallet perlu pembahasan keamanan sebelum dimulai.
+- Every issue must create real value for users or maintainers.
+- Work is not split into trivial tasks only to multiply points.
+- Every issue needs acceptance criteria and a verification method.
+- Transaction or wallet-signing work requires a security discussion before implementation.

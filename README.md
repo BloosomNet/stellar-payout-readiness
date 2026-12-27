@@ -1,44 +1,74 @@
-# Stellar Payout Readiness ID
+# Stellar Payout Readiness
 
-Alat bantu berbahasa Indonesia untuk memeriksa apakah alamat Stellar siap menerima pembayaran USDC, lalu memahami langkah pencairan dengan aman.
+[![CI](https://github.com/BloosomNet/stellar-payout-readiness-id/actions/workflows/ci.yml/badge.svg)](https://github.com/BloosomNet/stellar-payout-readiness-id/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-> Status: pengembangan awal. Repositori ini disiapkan sebagai proyek open source untuk ekosistem Stellar.
+A read-only, open-source tool that checks whether a Stellar account can receive Circle USDC and explains the next steps in plain English.
 
-## Masalah yang diselesaikan
+![Stellar Payout Readiness screenshot](docs/screenshot.png)
 
-Pengguna baru sering gagal menerima USDC di Stellar karena:
+## Why this exists
 
-- akun belum aktif;
-- saldo XLM tidak cukup untuk cadangan minimum;
-- trustline USDC belum dibuat;
-- USDC yang dipilih bukan terbitan Circle;
-- alamat tujuan exchange membutuhkan memo atau tag;
-- jaringan USDC tertukar, misalnya USDC Stellar dikirim sebagai USDC jaringan lain.
+New Stellar users often miss payouts because their account is inactive, their XLM reserve is too low, the Circle USDC trustline is missing, or the sender selects the wrong USDC network. This project turns public Horizon data into a clear readiness report before money is sent.
 
-Alat ini membaca data publik Stellar dan menjelaskan hasilnya dengan bahasa sederhana. Alat ini tidak meminta seed phrase, private key, kata sandi, atau tanda tangan transaksi.
+The project began with an Indonesian beginner audience in mind, while the product and documentation use English so contributors across the Stellar ecosystem can participate.
 
-## Menjalankan secara lokal
+## Features
 
-Butuh Node.js 20 atau lebih baru.
+- Validates Stellar public-key format and checksum
+- Checks account activation on mainnet or testnet
+- Calculates XLM minimum balance and spendable XLM
+- Verifies the Circle USDC trustline and authorization state
+- Warns about assets named USDC from other issuers
+- Lists assets, trustlines, recent payments, and claimable balances
+- Produces a readiness score and concrete next steps
+- Copies a summary and exports JSON or payment CSV
+- Includes dark mode and a responsive mobile layout
+- Never asks for a seed phrase, private key, password, or wallet signature
+
+## Quick start
+
+Requirements: Node.js 20 or newer.
 
 ```bash
 npm test
+npm run check
 npm start
 ```
 
-Lalu buka `http://localhost:3000`.
+Open `http://localhost:3000`.
 
-## Keamanan
+## API
 
-- Hanya alamat publik Stellar yang dimasukkan.
-- Jangan pernah memasukkan seed phrase atau private key ke situs mana pun.
-- Hasil pemeriksaan bersifat informasi, bukan jaminan pembayaran akan berhasil.
-- Selalu cocokkan jaringan, aset, penerbit, alamat, dan memo sebelum mengirim dana.
+```http
+GET /api/check?address=G...&network=mainnet
+```
 
-## Kontribusi
+Supported networks are `mainnet` and `testnet`. The response includes readiness checks, balances, assets, recent payments, claimable balances, and next steps.
 
-Baca [CONTRIBUTING.md](CONTRIBUTING.md). Backlog awal tersedia di [docs/ISSUE-BACKLOG.md](docs/ISSUE-BACKLOG.md).
+## Safety model
 
-## Lisensi
+- Read-only public Horizon data
+- No wallet connection
+- No transaction building or signing
+- No account registration
+- No seed phrase or private-key input
+- No custody of user funds
 
-MIT. Lihat [LICENSE](LICENSE).
+Read [SECURITY.md](SECURITY.md) before reporting a vulnerability.
+
+## Documentation
+
+- [Payout guide](docs/PAYOUT-GUIDE.md)
+- [Roadmap](ROADMAP.md)
+- [Contributor issue backlog](docs/ISSUE-BACKLOG.md)
+- [Contributing guide](CONTRIBUTING.md)
+- [Code of conduct](CODE_OF_CONDUCT.md)
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), choose an open issue, and wait for maintainer assignment during a Drips Wave before starting work.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
