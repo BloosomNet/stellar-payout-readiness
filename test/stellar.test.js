@@ -43,6 +43,8 @@ test("marks an account ready when reserve and Circle USDC trustline are present"
   assert.equal(result.ready, true);
   assert.equal(result.usdcBalance, 3);
   assert.equal(result.spendableXlm, 1);
+  assert.equal(result.score, 100);
+  assert.equal(result.assets.length, 2);
 });
 
 test("warns about USDC issued by someone other than Circle", () => {

@@ -91,41 +91,72 @@ export function analyzeAccount(account, networkName = "mainnet") {
   const checks = [
     {
       id: "account-active",
-      label: "Akun Stellar aktif",
+      label: "Stellar account is active",
       status: "pass",
-      detail: "Akun ditemukan di jaringan Stellar."
+      detail: "The account exists on the Stellar network."
     },
     {
       id: "xlm-reserve",
-      label: "Saldo cadangan XLM",
+      label: "XLM reserve",
       status: xlmBalance >= minimumBalance ? "pass" : "fail",
-      detail: `Saldo ${xlmBalance.toFixed(7)} XLM, minimum ${minimumBalance.toFixed(7)} XLM.`
+      detail: `Balance ${xlmBalance.toFixed(7)} XLM, minimum ${minimumBalance.toFixed(7)} XLM.`
     },
     {
       id: "usdc-trustline",
-      label: "Trustline USDC Circle",
+      label: "Circle USDC trustline",
       status: usdc && trustlineAuthorized ? "pass" : "fail",
       detail: usdc
         ? trustlineAuthorized
-          ? "Trustline USDC Circle aktif."
-          : "Trustline ada, tetapi belum diizinkan penerbit."
-        : "Trustline USDC Circle belum dibuat."
+          ? "The Circle USDC trustline is active."
+          : "The trustline exists but is not authorized by the issuer."
+        : "The Circle USDC trustline has not been created."
     }
   ];
 
   if (otherUsdc.length > 0) {
     checks.push({
       id: "other-usdc",
-      label: "USDC dari penerbit lain",
+      label: "USDC from another issuer",
       status: "warn",
-      detail: "Ada aset bernama USDC dari penerbit selain Circle. Jangan tertukar."
+      detail: "This account also holds an asset named USDC from an issuer other than Circle. Do not confuse the two."
     });
+  }
+
+  const assets = balances.map((balance) => ({
+    code: balance.asset_type === "native" ? "XLM" : balance.asset_code,
+    issuer: balance.asset_issuer ?? null,
+    balance: numberValue(balance.balance),
+    limit: balance.limit ? numberValue(balance.limit) : null,
+    authorized: balance.is_authorized !== false,
+    buyingLiabilities: numberValue(balance.buying_liabilities),
+    sellingLiabilities: numberValue(balance.selling_liabilities)
+  }));
+  const nextSteps = [];
+  if (xlmBalance < minimumBalance) {
+    nextSteps.push("Add enough XLM to cover the account minimum balance before creating new trustlines.");
+  }
+  if (!usdc) {
+    nextSteps.push("Create a trustline for Circle USDC on Stellar before requesting a USDC payout.");
+  } else if (!trustlineAuthorized) {
+    nextSteps.push("Ask the asset issuer or wallet provider why the Circle USDC trustline is not authorized.");
+  }
+  if (otherUsdc.length > 0) {
+    nextSteps.push("Verify the issuer on every USDC balance. Only the Circle issuer is accepted by this checker.");
+  }
+  if (nextSteps.length === 0) {
+    nextSteps.push("Share only the public G-address. Confirm the sender uses Stellar and Circle USDC before payment.");
   }
 
   return {
     ready: checks.every((check) => check.status !== "fail"),
+    score: Math.round(
+      (checks.filter((check) => check.status === "pass").length / checks.length) * 100
+    ),
     network: networkName,
     address: account.account_id ?? account.id,
+    homeDomain: account.home_domain ?? null,
+    subentryCount: Number(account.subentry_count ?? 0),
+    signerCount: Array.isArray(account.signers) ? account.signers.length : 0,
     xlmBalance,
     minimumBalance,
     spendableXlm,
@@ -133,7 +164,9 @@ export function analyzeAccount(account, networkName = "mainnet") {
     usdcTrustline: Boolean(usdc),
     usdcAuthorized: trustlineAuthorized,
     otherUsdcCount: otherUsdc.length,
-    checks
+    assets,
+    checks,
+    nextSteps
   };
 }
 
@@ -156,10 +189,10 @@ export async function checkStellarAddress(address, networkName = "mainnet", fetc
   const network = NETWORKS[networkName];
 
   if (!network) {
-    return { ok: false, error: "Jaringan tidak dikenal. Pilih mainnet atau testnet." };
+    return { ok: false, error: "Unknown network. Choose mainnet or testnet." };
   }
   if (!isValidStellarAddress(normalized)) {
-    return { ok: false, error: "Alamat Stellar tidak valid. Periksa lagi 56 karakternya." };
+    return { ok: false, error: "Invalid Stellar address. Check all 56 characters and the checksum." };
   }
 
   const accountResponse = await fetchImpl(`${network.horizonUrl}/accounts/${normalized}`);
@@ -170,33 +203,51 @@ export async function checkStellarAddress(address, networkName = "mainnet", fetc
       network: networkName,
       address: normalized,
       accountActive: false,
+      score: 0,
+      assets: [],
       checks: [
         {
           id: "account-active",
-          label: "Akun Stellar aktif",
+          label: "Stellar account is active",
           status: "fail",
-          detail: "Akun belum aktif. Akun baru perlu menerima XLM awal terlebih dahulu."
+          detail: "The account is not active yet. A new account must receive an initial XLM balance first."
         }
       ],
-      payments: []
+      nextSteps: [
+        "Fund the account with XLM from a trusted wallet or exchange.",
+        "After activation, create the Circle USDC trustline and run this check again."
+      ],
+      payments: [],
+      claimableBalances: []
     };
   }
   if (!accountResponse.ok) {
-    return { ok: false, error: `Horizon mengembalikan status ${accountResponse.status}. Coba lagi nanti.` };
+    return { ok: false, error: `Horizon returned status ${accountResponse.status}. Please try again later.` };
   }
 
   const account = await accountResponse.json();
-  const paymentsResponse = await fetchImpl(
-    `${network.horizonUrl}/accounts/${normalized}/payments?order=desc&limit=10`
-  );
+  const [paymentsResponse, claimableResponse] = await Promise.all([
+    fetchImpl(`${network.horizonUrl}/accounts/${normalized}/payments?order=desc&limit=10`),
+    fetchImpl(`${network.horizonUrl}/claimable_balances?claimant=${normalized}&limit=10`)
+  ]);
   const payments = paymentsResponse.ok
     ? summarizePayments((await paymentsResponse.json())?._embedded?.records ?? [])
+    : [];
+  const claimableBalances = claimableResponse.ok
+    ? ((await claimableResponse.json())?._embedded?.records ?? []).map((balance) => ({
+        id: balance.id,
+        amount: balance.amount,
+        asset: balance.asset === "native" ? "XLM" : balance.asset,
+        sponsor: balance.sponsor ?? null,
+        lastModifiedLedger: balance.last_modified_ledger ?? null
+      }))
     : [];
 
   return {
     ok: true,
     accountActive: true,
     ...analyzeAccount(account, networkName),
-    payments
+    payments,
+    claimableBalances
   };
 }
