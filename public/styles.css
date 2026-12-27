@@ -84,3 +84,5 @@ footer { color: var(--muted); margin-top: 28px; }
   .form-row { grid-template-columns: 1fr; }
   .result-head { align-items: flex-start; }
 }
+.card, .checker, form, #result, .table-wrap { min-width: 0; max-width: 100%; }
+.table-wrap { overflow-x: auto; }
