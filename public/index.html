@@ -6,7 +6,7 @@
   <title>Stellar Payout Readiness</title>
   <meta name="description" content="Check whether a Stellar account can receive Circle USDC and learn how to cash out safely.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=3">
+  <link rel="stylesheet" href="/styles.css?v=5">
 </head>
 <body>
   <main>
@@ -16,14 +16,14 @@
     </nav>
 
     <header>
-      <p class="eyebrow">Open-source Stellar tool</p>
+      <p class="eyebrow"><span class="pulse"></span> Open-source Stellar tool</p>
       <h1>Can this account receive USDC?</h1>
       <p class="lead">Paste a public Stellar address. We check account activation, XLM reserve, the Circle USDC trustline, recent payments, and common payout mistakes.</p>
       <div class="trust-row" aria-label="Safety properties">
-        <span>Read-only</span>
-        <span>No wallet connection</span>
-        <span>No seed phrase</span>
-        <span>Public Horizon data</span>
+        <span>✓ Read-only</span>
+        <span>✓ No wallet connection</span>
+        <span>✓ No seed phrase</span>
+        <span>✓ Public Horizon data</span>
       </div>
     </header>
 
@@ -52,7 +52,7 @@
 
     <section class="grid" aria-label="Payout guides">
       <article class="card">
-        <h2>Before receiving USDC</h2>
+        <div class="card-icon">01</div><h2>Before receiving USDC</h2>
         <ol>
           <li>Activate the Stellar account with an initial XLM balance.</li>
           <li>Keep enough XLM for the minimum reserve.</li>
@@ -61,7 +61,7 @@
         </ol>
       </article>
       <article class="card">
-        <h2>Before cashing out</h2>
+        <div class="card-icon">02</div><h2>Before cashing out</h2>
         <ol>
           <li>Match the asset, issuer, and network.</li>
           <li>Check the destination minimum deposit.</li>
@@ -70,7 +70,7 @@
         </ol>
       </article>
       <article class="card">
-        <h2>Common payout failures</h2>
+        <div class="card-icon">03</div><h2>Common payout failures</h2>
         <ul>
           <li>Missing or unauthorized USDC trustline</li>
           <li>USDC from an issuer other than Circle</li>
@@ -84,6 +84,6 @@
       <p>Built for Stellar beginners and open-source contributors. Results use public Horizon data and are not financial advice.</p>
     </footer>
   </main>
-  <script src="/app.js?v=3" defer></script>
+  <script src="/app.js?v=5" defer></script>
 </body>
 </html>

@@ -89,7 +89,7 @@ function renderResult(data) {
         <p class="result-title">${data.ready ? "Ready to receive Circle USDC" : "Not ready to receive Circle USDC"}</p>
         <small>${escapeHtml(data.address)} · ${escapeHtml(data.network)}</small>
       </div>
-      <div class="score"><strong>${data.score}%</strong><span>readiness</span></div>
+      <div class="score"><strong data-score="${data.score}">0%</strong><span>readiness</span></div>
     </div>
     ${metrics}
     <h3>Checks</h3>
@@ -103,6 +103,17 @@ function renderResult(data) {
       <button type="button" id="export-json">Export JSON</button>
       <button type="button" id="export-csv">Export payments CSV</button>
     </div>`;
+
+  const scoreElement = document.querySelector("[data-score]");
+  const targetScore = Number(scoreElement.dataset.score);
+  const startedAt = performance.now();
+  const animateScore = (now) => {
+    const progress = Math.min(1, (now - startedAt) / 750);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    scoreElement.textContent = `${Math.round(targetScore * eased)}%`;
+    if (progress < 1) requestAnimationFrame(animateScore);
+  };
+  requestAnimationFrame(animateScore);
 
   document.querySelector("#copy-summary").addEventListener("click", async () => {
     const summary = `${data.ready ? "Ready" : "Not ready"} to receive Circle USDC on Stellar ${data.network}: ${data.address} (${data.score}% readiness)`;
