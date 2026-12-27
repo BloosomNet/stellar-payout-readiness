@@ -6,7 +6,7 @@
   <title>Stellar Payout Readiness</title>
   <meta name="description" content="Check whether a Stellar account can receive Circle USDC and learn how to cash out safely.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
 </head>
 <body>
   <main>
@@ -39,9 +39,21 @@
           <div>
             <span class="field-label" id="network-label">Network</span>
             <input id="network" name="network" type="hidden" value="mainnet">
-            <div class="network-toggle" role="group" aria-labelledby="network-label">
-              <button type="button" class="network-option active" data-network="mainnet" aria-pressed="true">Mainnet</button>
-              <button type="button" class="network-option" data-network="testnet" aria-pressed="false">Testnet</button>
+            <div class="network-select">
+              <button type="button" id="network-button" class="network-button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="network-label network-button-label">
+                <span id="network-button-label">Mainnet</span>
+                <span class="network-chevron" aria-hidden="true"></span>
+              </button>
+              <div id="network-menu" class="network-menu" role="listbox" aria-labelledby="network-label" hidden>
+                <button type="button" class="network-option active" data-network="mainnet" role="option" aria-selected="true">
+                  <span><strong>Mainnet</strong><small>Real Stellar network and real assets</small></span>
+                  <span class="network-radio" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="network-option" data-network="testnet" role="option" aria-selected="false">
+                  <span><strong>Testnet</strong><small>Testing network with test assets</small></span>
+                  <span class="network-radio" aria-hidden="true"></span>
+                </button>
+              </div>
             </div>
           </div>
           <button type="submit">Check readiness</button>
@@ -85,6 +97,6 @@
       <p>Built for Stellar beginners and open-source contributors. Results use public Horizon data and are not financial advice.</p>
     </footer>
   </main>
-  <script src="/app.js?v=6" defer></script>
+  <script src="/app.js?v=7" defer></script>
 </body>
 </html>

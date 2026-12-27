@@ -12,17 +12,47 @@ document.querySelector("#theme-toggle").addEventListener("click", () => {
   localStorage.setItem("stellar-readiness-theme", next);
 });
 
+const networkButton = document.querySelector("#network-button");
+const networkButtonLabel = document.querySelector("#network-button-label");
+const networkMenu = document.querySelector("#network-menu");
+
+function setNetworkMenu(open) {
+  networkMenu.hidden = !open;
+  networkButton.setAttribute("aria-expanded", String(open));
+  networkButton.classList.toggle("open", open);
+}
+
 function setNetwork(network) {
   networkInput.value = network;
+  networkButtonLabel.textContent = network === "mainnet" ? "Mainnet" : "Testnet";
   document.querySelectorAll(".network-option").forEach((option) => {
     const active = option.dataset.network === network;
     option.classList.toggle("active", active);
-    option.setAttribute("aria-pressed", String(active));
+    option.setAttribute("aria-selected", String(active));
   });
 }
 
+networkButton.addEventListener("click", () => {
+  setNetworkMenu(networkMenu.hidden);
+});
+
 document.querySelectorAll(".network-option").forEach((option) => {
-  option.addEventListener("click", () => setNetwork(option.dataset.network));
+  option.addEventListener("click", () => {
+    setNetwork(option.dataset.network);
+    setNetworkMenu(false);
+    networkButton.focus();
+  });
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".network-select")) setNetworkMenu(false);
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    setNetworkMenu(false);
+    networkButton.focus();
+  }
 });
 
 document.querySelector("#sample-button").addEventListener("click", () => {
