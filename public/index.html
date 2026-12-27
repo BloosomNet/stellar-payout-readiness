@@ -1,56 +1,87 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stellar Payout Readiness ID</title>
-  <meta name="description" content="Periksa kesiapan alamat Stellar menerima USDC dan pelajari pencairan dengan aman.">
+  <title>Stellar Payout Readiness</title>
+  <meta name="description" content="Check whether a Stellar account can receive Circle USDC and learn how to cash out safely.">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main>
+    <nav aria-label="Main">
+      <a class="brand" href="/">Stellar Payout Readiness</a>
+      <button id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button>
+    </nav>
+
     <header>
-      <p class="eyebrow">Stellar untuk pemula Indonesia</p>
-      <h1>Siap menerima payout USDC?</h1>
-      <p>Masukkan alamat publik Stellar. Kami periksa akun, cadangan XLM, dan trustline USDC Circle tanpa meminta seed phrase.</p>
+      <p class="eyebrow">Open-source Stellar tool</p>
+      <h1>Can this account receive USDC?</h1>
+      <p class="lead">Paste a public Stellar address. We check account activation, XLM reserve, the Circle USDC trustline, recent payments, and common payout mistakes.</p>
+      <div class="trust-row" aria-label="Safety properties">
+        <span>Read-only</span>
+        <span>No wallet connection</span>
+        <span>No seed phrase</span>
+        <span>Public Horizon data</span>
+      </div>
     </header>
 
-    <section class="card" aria-labelledby="checker-title">
-      <h2 id="checker-title">Periksa alamat</h2>
+    <section class="card checker" aria-labelledby="checker-title">
+      <div>
+        <h2 id="checker-title">Check an address</h2>
+        <p>Use a public G-address. Never enter a seed phrase, private key, password, or recovery code.</p>
+      </div>
       <form id="check-form">
-        <label for="address">Alamat publik Stellar</label>
+        <label for="address">Public Stellar address</label>
         <input id="address" name="address" autocomplete="off" spellcheck="false" placeholder="G..." required>
-        <label for="network">Jaringan</label>
-        <select id="network" name="network">
-          <option value="mainnet">Mainnet</option>
-          <option value="testnet">Testnet</option>
-        </select>
-        <button type="submit">Periksa kesiapan</button>
+        <div class="form-row">
+          <div>
+            <label for="network">Network</label>
+            <select id="network" name="network">
+              <option value="mainnet">Mainnet</option>
+              <option value="testnet">Testnet</option>
+            </select>
+          </div>
+          <button type="submit">Check readiness</button>
+        </div>
+        <button id="sample-button" class="secondary" type="button">Try the Circle issuer account</button>
       </form>
-      <p class="warning">Jangan masukkan seed phrase, private key, atau kata sandi. Alat ini hanya butuh alamat publik yang diawali huruf G.</p>
       <div id="result" aria-live="polite"></div>
     </section>
 
-    <section class="grid" aria-label="Panduan singkat">
+    <section class="grid" aria-label="Payout guides">
       <article class="card">
-        <h2>Sebelum menerima USDC</h2>
+        <h2>Before receiving USDC</h2>
         <ol>
-          <li>Aktifkan akun Stellar dengan XLM awal.</li>
-          <li>Sisakan XLM untuk cadangan minimum.</li>
-          <li>Nyalakan trustline USDC terbitan Circle.</li>
-          <li>Pastikan pengirim memakai jaringan Stellar.</li>
+          <li>Activate the Stellar account with an initial XLM balance.</li>
+          <li>Keep enough XLM for the minimum reserve.</li>
+          <li>Create the Circle USDC trustline.</li>
+          <li>Confirm the sender uses Stellar, not another USDC network.</li>
         </ol>
       </article>
       <article class="card">
-        <h2>Sebelum mencairkan</h2>
+        <h2>Before cashing out</h2>
         <ol>
-          <li>Cocokkan aset, penerbit, dan jaringan.</li>
-          <li>Periksa minimum deposit tujuan.</li>
-          <li>Isi memo atau tag bila tujuan memintanya.</li>
-          <li>Kirim nominal uji kecil lebih dulu.</li>
+          <li>Match the asset, issuer, and network.</li>
+          <li>Check the destination minimum deposit.</li>
+          <li>Include the memo or tag when the destination requires one.</li>
+          <li>Send a small test amount first.</li>
         </ol>
+      </article>
+      <article class="card">
+        <h2>Common payout failures</h2>
+        <ul>
+          <li>Missing or unauthorized USDC trustline</li>
+          <li>USDC from an issuer other than Circle</li>
+          <li>Wrong network selected at an exchange</li>
+          <li>Missing memo on a shared exchange address</li>
+        </ul>
       </article>
     </section>
+
+    <footer>
+      <p>Built for Stellar beginners and open-source contributors. Results use public Horizon data and are not financial advice.</p>
+    </footer>
   </main>
   <script src="/app.js" defer></script>
 </body>

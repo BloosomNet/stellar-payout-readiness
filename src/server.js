@@ -32,7 +32,7 @@ const server = createServer(async (request, response) => {
     } catch {
       sendJson(response, 502, {
         ok: false,
-        error: "Tidak bisa menghubungi Horizon Stellar. Coba lagi nanti."
+        error: "Could not reach Stellar Horizon. Please try again later."
       });
     }
     return;
@@ -48,10 +48,10 @@ const server = createServer(async (request, response) => {
     response.end(content);
   } catch {
     response.writeHead(404, { "content-type": "text/plain; charset=utf-8" });
-    response.end("Tidak ditemukan");
+    response.end("Not found");
   }
 });
 
 server.listen(port, () => {
-  console.log(`Stellar Payout Readiness ID berjalan di http://localhost:${port}`);
+  console.log(`Stellar Payout Readiness ID running at http://localhost:${port}`);
 });
